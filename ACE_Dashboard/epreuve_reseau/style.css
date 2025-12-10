@@ -1,0 +1,211 @@
+/* RESET ET BASE */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #050511;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #ffffff;
+    overflow: hidden;
+    
+    /* ESPACE RÉSERVÉ À GAUCHE */
+    padding-left: 200px; 
+    box-sizing: border-box;
+}
+
+/* PANNEAU PRINCIPAL */
+.network-panel {
+    background-color: #0f0e4a;
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    width: 100%;          
+    max-width: 1100px;   
+    height: 90vh;        
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+header { flex-shrink: 0; text-align: center; }
+
+h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #09c7df;
+    border-bottom: 2px solid #09c7df;
+    padding-bottom: 5px;
+    margin: 0 0 10px 0;
+}
+
+p { margin: 5px 0 15px 0; font-size: 0.9em; color: #ddd; }
+
+/* ZONE DE JEU */
+.game-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-grow: 1; 
+    overflow: hidden; 
+    margin-bottom: 10px;
+}
+
+.column {
+    width: 49%;
+    display: flex;
+    flex-direction: column;
+}
+
+h3 {
+    text-align: center;
+    color: #ccc;
+    font-size: 1rem;
+    margin: 0 0 5px 0;
+    flex-shrink: 0;
+}
+
+/* LISTES */
+#workspace, #command-list {
+    flex-grow: 1; 
+    border-radius: 4px;
+    padding: 10px;
+    list-style: none;
+    overflow-y: auto; 
+    box-sizing: border-box;
+    position: relative; 
+}
+
+#workspace {
+    border: 2px dashed rgba(9, 199, 223, 0.5);
+    background-color: #050511;
+}
+
+#command-list {
+    border: 2px solid #fc10ca;
+    background-color: #050511;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* BLOCS DE COMMANDE */
+.command-item {
+    background-color: #09c7df;
+    color: #050511;
+    border: 1px solid #000000;
+    padding: 8px 12px;
+    cursor: grab;
+    user-select: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    z-index: 10;
+    width: 100%;
+    max-width: 350px; 
+    box-sizing: border-box;
+    transition: box-shadow 0.1s;
+}
+
+.command-item:active { cursor: grabbing; }
+
+#workspace .command-item { position: absolute; width: 240px; }
+#command-list .command-item { position: static !important; width: 100%; transform: none !important; }
+
+.dragging { opacity: 0.5; }
+
+/* FOOTER */
+footer { flex-shrink: 0; margin-top: auto; }
+
+#restart-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #fc10ca;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#restart-button:hover { background-color: #ff0055; }
+
+#result-message {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 20px;
+    font-size: 0.9rem;
+}
+
+.error-message { color: #ff0055 !important; }
+.success-message { color: #00ff9d !important; }
+
+/* --- STYLE DU POP-UP --- */
+.modal-overlay {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #0f0e4a;
+    border: 2px solid #00ff9d;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 0 30px rgba(0, 255, 157, 0.4);
+    animation: popIn 0.3s ease-out;
+}
+
+.modal-title {
+    color: #00ff9d;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-top: 0;
+    border-bottom: 1px solid #00ff9d;
+    padding-bottom: 10px;
+}
+
+.flag-box {
+    background-color: rgba(0, 255, 157, 0.1);
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 1.2rem;
+    padding: 15px;
+    margin: 20px 0;
+    border: 1px dashed #00ff9d;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.modal-close-btn {
+    background-color: #00ff9d;
+    color: #050511;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+.modal-close-btn:hover { transform: scale(1.05); background-color: #ffffff; }
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
